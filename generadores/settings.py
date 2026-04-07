@@ -28,11 +28,7 @@ SECRET_KEY = 'django-insecure-guo7_+9s(2&a-#u-560u0%^vpxdz9_aom6tx2cj+6of_bg+xck
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = [
-    'multisem.onrender.com',
-    'multisem.org',
-    'www.multisem.org'
-]
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -56,7 +52,10 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
 ]
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 ROOT_URLCONF = 'generadores.urls'
 
